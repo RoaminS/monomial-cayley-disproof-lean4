@@ -1,0 +1,6 @@
+Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral : ¬∀ (α : ℂ),
+    ‖α‖ = 1 → IsAlgebraic ℚ α → ¬IsIntegral ℤ α → (Arxiv2610_09474.monomialCayleyGraph α).chromaticNumber ≤ 3
+'Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+

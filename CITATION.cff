@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+type: software
+title: "Formal Disproof of Davidson's Conjecture 4.3 on Coloring Monomial Cayley Graphs in Lean 4"
+authors:
+  - family-names: "Kocupyr"
+    given-names: "Romain"
+    orcid: "https://orcid.org/0009-0004-3798-8232"
+version: "v1.0.0"
+date-released: "2026-12-24"
+license: "Apache-2.0"
+repository-code: "https://github.com/RoaminS/monomial-cayley-disproof-lean4"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "monomial Cayley graphs"
+  - "unit distance graphs"
+  - "chromatic number"
+  - "Davidson Conjecture 4.3"
+  - "counterexample"
+  - "formal verification"

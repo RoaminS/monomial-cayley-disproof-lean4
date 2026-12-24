@@ -1,0 +1,39 @@
+{
+  "title": "Formal Disproof of Davidson's Conjecture 4.3 on Coloring Monomial Cayley Graphs in Lean 4",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 24 P1 module files, 51,526 lines; zero sorry outside Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) unconditionally disproving Conjecture 4.3 of Jonathan Davidson (arXiv:2610.09474) via Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral over the verbatim definition monomialCayleyGraph from google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean). Constructs a unit-modulus non-integral algebraic counterexample z from the reciprocal trace sextic F(Y) = 1 + Y(Y^2 - 4)(Y + 1)(2Y^2 - 3) and proves not Colorable 3 (Gamma_z) via a commuting mod-3 winding-number lift in Equiv.Perm (R x Z) and a kernel-checked 6,404-node elimination DAG (1,583 leaf integer convolution inequalities, 4,821 six-way branches, 945 shared prefix blocks).",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "monomial Cayley graphs",
+    "unit distance graphs",
+    "chromatic number",
+    "counterexample",
+    "formal verification",
+    "math.CO",
+    "math.NT"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "arxiv",
+      "identifier": "arXiv:2610.09474",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

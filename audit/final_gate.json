@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "verdict": "SOLVED_PRIMARY",
+  "primary_closed": true,
+  "closure_reason": "primary target resolved in Lean 4.36 module mode via: ['Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral']",
+  "recommended_action": "RUN_CHECK_SUBMISSION_READY_AND_STOP_FOR_GO",
+  "cycle": 4,
+  "cu_spent_total": 0.15,
+  "cu_budget_max": 15.0,
+  "lean_ok": true,
+  "p1_ok": true,
+  "focus_locked_target": "disproof43",
+  "critical_path_remaining": [],
+  "ready_for_lean": [
+    "ball_tests",
+    "track_a_lead2_4chromatic_hunt"
+  ],
+  "falsified_nodes": [
+    "track_b_valuation_3coloring",
+    "primary_conj_4_3"
+  ],
+  "obstructions_count": 3,
+  "hypotheses_count": 2,
+  "errors": [],
+  "warnings": [],
+  "lake_build_rc": 0,
+  "audit_check_rc": 0,
+  "comparator_rc": 0,
+  "axioms_by_theorem": {
+    "Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "forbidden_hits": [],
+  "bad_axioms": {},
+  "warm_cache_hit": false,
+  "targets": [],
+  "resolution_type": "disproved",
+  "lean_version": "4.36.0",
+  "cold_project_build": true,
+  "proof_warnings": 0,
+  "challenge_sorry_warnings": 1,
+  "bwrap": false,
+  "comparator_sandbox": false,
+  "comparator_flag": "--inadvisably-no-sandbox",
+  "isolation_note": "bwrap unavailable. The default Lean kernel accepted the solution on fallback without sandbox.",
+  "phase_3b": true,
+  "remote_elapsed_seconds": 775.75,
+  "audit_path": "colab_logs/lean_audit_result.json",
+  "job_dir": "colab_logs/20261224-164942_lean_build",
+  "session_stopped": true,
+  "active_assignments": 0,
+  "publication_authorized": false
+}

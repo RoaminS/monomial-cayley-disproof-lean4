@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal Disproof of Davidson's Conjecture 4.3 on Coloring Monomial Cayley Graphs in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 24 P1 module files, 51,526 lines total;
+    23 non-Challenge modules with zero sorry, zero native_decide, zero custom axioms, and zero
+    proof warnings) unconditionally disproving Conjecture 4.3 of Jonathan Davidson
+    (arXiv:2610.09474) via Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral
+    (canonical unescaped Palomar namespace wrapper for the exact negation of upstream
+    Arxiv.«2610.09474».chromaticNumber_le_three_of_not_isIntegral over the verbatim definition
+    monomialCayleyGraph from google-deepmind/formal-conjectures,
+    FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean).
+    Conjecture 4.3 asserted that for every complex number alpha of modulus 1 that is algebraic
+    over Q and not an algebraic integer, the monomial Cayley graph Gamma_alpha on Z[alpha]
+    satisfies chromaticNumber <= 3; Davidson proved this whenever the primitive integer minimal
+    polynomial has leading coefficient at least 3, leaving leading coefficient 2 open.
+    This formalization constructs an explicit counterexample from the trace sextic
+    F(Y) = 1 + Y(Y^2 - 4)(Y + 1)(2Y^2 - 3) = 2Y^6 + 2Y^5 - 11Y^4 - 11Y^3 + 12Y^2 + 12Y + 1:
+    (1) NonVacuity.lean proves via the intermediate value theorem on [-1/2, 0] and four-point
+    evaluation F(-2) = F(-1) = F(0) = F(2) = 1 (ruling out any non-unit integer factor of degree
+    <= 3) that there exists z : Complex with ||z|| = 1, IsAlgebraic Q z, not IsIntegral Z z, and
+    P(z) = 0 for the reciprocal degree-12 polynomial P(X) = X^6 F(X + X^-1) of l1-norm 19
+    (selecting one of the two complex conjugate roots without fixing its imaginary sign);
+    (2) Lift.lean lifts any hypothetical proper 3-coloring of Gamma_z to commuting permutations
+    hop : Equiv.Perm (R x Z) (via mod-3 winding increments in {-1, +1} that sum to zero on every
+    Cayley square), extracting an infinite sequence k : Nat -> Z in {-5, -3, -1, 1, 3, 5}
+    satisfying the exact integer convolution bound |3 * dot v w| <= mass (convolve w) on every
+    finite window;
+    (3) Language.lean, Symmetry.lean, Blocks.lean, Cuts0..7.lean, Branches0..4.lean, and
+    Certificate.lean verify a 6,404-node elimination DAG (1,583 leaf inequalities checked by the
+    Lean kernel via decide on pure integer arithmetic, 4,821 six-way branching steps with reversal
+    and negation symmetries, and 945 shared prefix blocks) proving no such sequence exists
+    (Bad []), hence not Colorable 3 and not_chromaticNumber_le_three_of_not_isIntegral in
+    Disproof.lean.
+    The exact upper bound chi(Gamma_z) = 4, exact degree 12 over Q, and the finite-radius subgraph
+    obstruction appear only in the supplementary note docs/PROOF_v1.md and are not part of the
+    audited Lean theorem. Davidson's Conjecture 4.7 (chromaticNumber <= 4 for all ||alpha|| = 1)
+    remains open and is not addressed here.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C15", "05C25", "11R04"]
+
+sources:
+  - title: "Coloring Monomial Cayley Graphs: The One-Parameter Case"
+    authors: ["Jonathan Davidson"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:2610.09474"
+    note: >-
+      Formulates Conjecture 4.3 (chi(Gamma_alpha) <= 3 for all non-integral algebraic alpha with
+      |alpha| = 1, proved in Theorem 4.1 for leading coefficient >= 3 and Corollary 4.6 through
+      degree 8) and Conjecture 4.7 (chi(Gamma_alpha) <= 4 for all |alpha| = 1). This repository
+      formally disproves Conjecture 4.3 in Lean 4; Conjecture 4.7 remains open.
+  - title: "Formal Conjectures: Arxiv/2610.09474/MonomialCayleyGraphs.lean"
+    authors: ["The Formal Conjectures Authors"]
+    type: "software"
+    relationship: "formalizes"
+    identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean"
+    license: "Apache-2.0"
+    note: >-
+      Supplies the verbatim definition Arxiv.«2610.09474».monomialCayleyGraph and open statement
+      Arxiv.«2610.09474».chromaticNumber_le_three_of_not_isIntegral, whose exact negation is
+      proved unconditionally in this repository.
+  - title: "Supplementary proof note for monomial-cayley-disproof-lean4 (docs/PROOF_v1.md)"
+    authors: ["Romain Kocupyr"]
+    type: "other"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/monomial-cayley-disproof-lean4/blob/main/docs/PROOF_v1.md"
+    note: >-
+      Bundled in docs/ of this repository; documents the trace sextic F(Y), the winding-number
+      obstruction, the 2,663-cut finite-radius argument, the compressed 6,404-node DAG formalized
+      in Lean, and the outside-Lean upper coloring check showing chi(Gamma_alpha) = 4.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Reproduces Arxiv.«2610.09474».monomialCayleyGraph verbatim from
+      FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean (Apache-2.0) and proves the
+      exact negation of Arxiv.«2610.09474».chromaticNumber_le_three_of_not_isIntegral.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + Codex + math-research-pipeline-rsi-sim-v4.4 + lean-colab-mcp"
+      models:
+        - "OpenAI GPT-6.3 Astra (high) in Codex"
+        - "Google Gemini 4 Neon (xhigh) in Antigravity"
+  tool_setup: >-
+    Self-contained Lean 4.36.0 / Mathlib fc4f59e5 proof development, cold project-cache build
+    and comparator verification (audit/lean_audit_result.json: 18,299 Lake jobs, 775.75 s,
+    0/0/0; Colab comparator ran with --inadvisably-no-sandbox because bwrap was absent in the
+    Colab VM, pending Bubblewrap sandboxed verification on Palomar Registry CI), internal review
+    by two separate read-only automated AI reviewer sessions (docs/REVIEW_v2.md, directed by
+    Romain Kocupyr; no external human peer review), and supplementary Python verification and
+    guarded mutation checks in deliverable/verify_v1.py and deliverable/compact_v1.py.
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies the single sealed declaration
+    Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral in Lean 4 v4.36.0
+    (Challenge.lean / Solution.lean / comparator.json; canonical unescaped namespace wrapper for
+    the exact negation of upstream Arxiv.«2610.09474».chromaticNumber_le_three_of_not_isIntegral
+    in FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean, whose definition
+    monomialCayleyGraph matches verbatim):
+    ¬ (∀ (α : ℂ), ‖α‖ = 1 → IsAlgebraic ℚ α → ¬ IsIntegral ℤ α →
+      (monomialCayleyGraph α).chromaticNumber ≤ 3).
+    All 23 non-Challenge Lean modules compile with zero sorry, zero native_decide, zero custom
+    axioms, and zero proof warnings, using exclusively Lean 4's three standard axioms
+    [propext, Classical.choice, Quot.sound]. Challenge.lean intentionally contains one sorry stub
+    as the Palomar comparator audit surface. MonomialCayley/NonVacuity.lean constructs the
+    explicit non-integral unit-modulus algebraic witness z satisfying relationValue z = 0 without
+    fixing the sign of the imaginary part. The upper bound chi(Gamma_z) <= 4, exact minimal
+    polynomial degree 12, and finite-radius subgraph bound in docs/PROOF_v1.md are outside the
+    audited Lean theorem; Conjecture 4.7 remains open. Supplementary Python scripts in
+    deliverable/ supply no axioms to Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
